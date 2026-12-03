@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Feedback — Northline</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --ink: #1c1917;
+      --muted: #78716c;
+      --line: #e7e0d6;
+      --card: #fffcf7;
+      --accent: #0f766e;
+      --accent-2: #115e59;
+      --danger: #b45309;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(28, 25, 23, .08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #fff 0%, transparent 50%),
+        radial-gradient(800px 400px at 100% 0%, #d9f2ee 0%, transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+    header.nav {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 36px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .02em; }
+    .mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--accent); color: #fff;
+      display: grid; place-items: center;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 14px; font-weight: 800;
+    }
+    .nav a {
+      color: var(--muted); text-decoration: none; font-size: 14px;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+    }
+    .hero { margin-bottom: 28px; max-width: 640px; }
+    .eyebrow {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--accent); font-weight: 700; margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+    .sub { margin-top: 10px; color: var(--muted); font-size: 18px; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.4fr .9fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(20px, 3vw, 32px);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label {
+      display: block; font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 13px; font-weight: 650; margin-bottom: 6px;
+    }
+    .hint { color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      width: 100%; border: 1px solid var(--line); background: #fff;
+      border-radius: 12px; padding: 12px 14px; font: inherit; color: inherit;
+      outline: none; transition: border .15s, box-shadow .15s;
+    }
+    textarea { min-height: 140px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, .12);
+    }
+    .field { margin-bottom: 16px; }
+    .err { color: var(--danger); font-size: 12px; margin-top: 6px; font-family: ui-sans-serif, system-ui, sans-serif; min-height: 0; }
+    .invalid { border-color: #f0c7a0 !important; }
+
+    .stars { display: flex; gap: 6px; flex-wrap: wrap; }
+    .star {
+      width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line);
+      background: #fff; cursor: pointer; font-size: 18px; color: #d6d3d1;
+    }
+    .star.on { background: #ecfdf5; border-color: #99f6e4; color: #0f766e; }
+    .cat {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .cat input { display: none; }
+    .cat span {
+      display: inline-block; padding: 8px 12px; border-radius: 999px;
+      border: 1px solid var(--line); background: #fff; cursor: pointer;
+      font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px;
+    }
+    .cat input:checked + span { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .row-end { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .count { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; color: var(--muted); }
+    button.submit {
+      border: 0; background: var(--accent); color: #fff;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-weight: 700; font-size: 15px;
+      padding: 14px 22px; border-radius: 999px; cursor: pointer;
+    }
+    button.submit:disabled { opacity: .6; cursor: not-allowed; }
+    button.submit:hover { background: var(--accent-2); }
+
+    .aside h3 { font-size: 20px; margin-bottom: 8px; }
+    .aside p { color: var(--muted); margin-bottom: 16px; }
+    .aside ul { list-style: none; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 14px; }
+    .aside li { padding: 10px 0; border-top: 1px solid var(--line); color: #44403c; }
+    .aside li strong { display: block; }
+
+    .banner {
+      display: none; margin-bottom: 16px; padding: 14px 16px; border-radius: 12px;
+      font-family: ui-sans-serif, system-ui, sans-serif; font-size: 14px;
+    }
+    .banner.ok { display: block; background: #ecfdf5; color: #115e59; }
+    .banner.bad { display: block; background: #fff7ed; color: #9a3412; }
+
+    .success {
+      display: none; text-align: center; padding: 28px 8px 8px;
+    }
+    .success.show { display: block; }
+    .form.hide { display: none; }
+    .check {
+      width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%;
+      background: #ecfdf5; color: var(--accent); display: grid; place-items: center;
+      font-size: 26px;
+    }
+
+    @media (max-width: 860px) {
+      .layout, .grid-2 { grid-template-columns: 1fr; }
+      .wrap { width: min(100% - 24px, 1100px); padding-top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <div class="brand"><span class="mark">N</span> Northline</div>
+      <a href="/admin">Staff</a>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">We read every note</div>
+      <h1>Share feedback. Help us ship a better product.</h1>
+      <p class="sub">Takes about a minute. Your comments go straight to our product team — not a shared inbox black hole.</p>
+    </section>
+
+    <div class="layout">
+      <div class="card">
+        <div id="banner" class="banner"></div>
+
+        <div id="success" class="success">
+          <div class="check">✓</div>
+          <h2>Thank you</h2>
+          <p class="sub">Your feedback was stored. We typically reply to follow-ups within two working days.</p>
+          <p style="margin-top:18px">
+            <button class="submit" type="button" id="again">Send another</button>
+          </p>
+        </div>
+
+        <form id="form" class="form" novalidate>
+          <div class="grid-2">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" autocomplete="name" maxlength="80" required />
+              <div class="err" id="err-name"></div>
+            </div>
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="255" required />
+              <div class="err" id="err-email"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Overall rating <span class="hint" id="rating-label">— tap a star</span></label>
+            <div class="stars" id="stars" role="radiogroup" aria-label="Rating">
+              <button type="button" class="star" data-v="1" aria-label="1 star">★</button>
+              <button type="button" class="star" data-v="2" aria-label="2 stars">★</button>
+              <button type="button" class="star" data-v="3" aria-label="3 stars">★</button>
+              <button type="button" class="star" data-v="4" aria-label="4 stars">★</button>
+              <button type="button" class="star" data-v="5" aria-label="5 stars">★</button>
+            </div>
+            <input type="hidden" name="rating" id="rating" value="" />
+            <div class="err" id="err-rating"></div>
+          </div>
+
+          <div class="field">
+            <label>Topic</label>
+            <div class="cat">
+              <label><input type="radio" name="category" value="praise" /><span>Praise</span></label>
+              <label><input type="radio" name="category" value="bug" /><span>Bug</span></label>
+              <label><input type="radio" name="category" value="feature" /><span>Feature idea</span></label>
+              <label><input type="radio" name="category" value="ux" /><span>Design / UX</span></label>
+              <label><input type="radio" name="category" value="other" /><span>Other</span></label>
+            </div>
+            <div class="err" id="err-category"></div>
+          </div>
+
+          <div class="field">
+            <label for="message">Your feedback</label>
+            <textarea id="message" name="message" maxlength="{{ max_message }}" placeholder="What worked, what didn’t, and what we should do next…" required></textarea>
+            <div class="row-end" style="margin-top:8px">
+              <div class="err" id="err-message"></div>
+              <div class="count"><span id="count">0</span> / {{ max_message }}</div>
+            </div>
+          </div>
+
+          <div class="row-end">
+            <p class="count">By sending, you agree we may contact you about this note.</p>
+            <button class="submit" id="go" type="submit">Submit feedback</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="card aside">
+        <h3>What happens next</h3>
+        <p>Every submission is written to our database with a timestamp. Product owners review new items each weekday.</p>
+        <ul>
+          <li><strong>Bugs</strong> Routed to engineering within one business day.</li>
+          <li><strong>Ideas</strong> Added to the monthly planning board.</li>
+          <li><strong>Praise</strong> Shared with the people who built it.</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("form");
+    const stars = [...document.querySelectorAll(".star")];
+    const ratingInput = document.getElementById("rating");
+    const ratingLabel = document.getElementById("rating-label");
+    const labels = ["", "Poor", "Fair", "Good", "Very good", "Excellent"];
+    const banner = document.getElementById("banner");
+    const success = document.getElementById("success");
+    const go = document.getElementById("go");
+    const message = document.getElementById("message");
+    const count = document.getElementById("count");
+
+    function setRating(v) {
+      ratingInput.value = v;
+      ratingLabel.textContent = labels[v] || "— tap a star";
+      stars.forEach(s => s.classList.toggle("on", Number(s.dataset.v) <= v));
+    }
+    stars.forEach(s => s.addEventListener("click", () => setRating(Number(s.dataset.v))));
+    message.addEventListener("input", () => { count.textContent = message.value.length; });
+
+    function clearErrors() {
+      ["name","email","rating","category","message"].forEach(k => {
+        const el = document.getElementById("err-" + k);
+        if (el) el.textContent = "";
+      });
+      form.querySelectorAll(".invalid").forEach(n => n.classList.remove("invalid"));
+      banner.className = "banner";
+      banner.textContent = "";
+    }
+
+    function showErrors(errors) {
+      if (errors.form) {
+        banner.className = "banner bad";
+        banner.textContent = errors.form;
+      }
+      for (const [k, v] of Object.entries(errors)) {
+        const el = document.getElementById("err-" + k);
+        if (el) el.textContent = v;
+        const field = form.elements[k];
+        if (field && field.classList) field.classList.add("invalid");
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearErrors();
+      const data = {
+        name: form.name.value,
+        email: form.email.value,
+        rating: ratingInput.value,
+        category: (form.querySelector("input[name=category]:checked") || {}).value || "",
+        message: form.message.value
+      };
+      go.disabled = true;
+      go.textContent = "Sending…";
+      try {
+        const res = await fetch("/api/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        const json = await res.json();
+        if (!json.ok) { showErrors(json.errors || { form: "Please check the form." }); return; }
+        form.classList.add("hide");
+        success.classList.add("show");
+      } catch {
+        showErrors({ form: "Network error. Check your connection and try again." });
+      } finally {
+        go.disabled = false;
+        go.textContent = "Submit feedback";
+      }
+    });
+
+    document.getElementById("again").addEventListener("click", () => {
+      form.reset();
+      setRating(0);
+      count.textContent = "0";
+      success.classList.remove("show");
+      form.classList.remove("hide");
+    });
+  </script>
+</body>
+</html>

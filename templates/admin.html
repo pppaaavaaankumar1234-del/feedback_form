@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feedback admin</title>
+  <style>
+    :root { --ink:#1c1917; --muted:#78716c; --line:#e7e0d6; --accent:#0f766e; --bg:#f4f1ea; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: ui-sans-serif, system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+    .wrap { width: min(1080px, calc(100% - 24px)); margin: 0 auto; padding: 24px 0 60px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
+    h1 { font-size: 22px; }
+    a { color: var(--accent); }
+    .card { background: #fffcf7; border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    input, select, button { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); font: inherit; }
+    button { background: var(--accent); color: #fff; border: 0; font-weight: 700; cursor: pointer; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .filters input { flex: 1; min-width: 180px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 12px; color: var(--muted); font-weight: 650; }
+    .stars { color: var(--accent); letter-spacing: 1px; }
+    .msg { white-space: pre-wrap; max-width: 420px; }
+    .err { color: #9a3412; margin-bottom: 12px; }
+    .login { max-width: 380px; margin: 12vh auto; }
+    .login input, .login button { width: 100%; margin-top: 8px; }
+    .muted { color: var(--muted); }
+    @media (max-width: 720px) {
+      table, thead, tbody, th, td, tr { display: block; }
+      th { display: none; }
+      td { border: 0; padding: 4px 0; }
+      tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    {% if mode == 'login' %}
+      <div class="card login">
+        <h1>Staff sign-in</h1>
+        {% if error %}
+          <p class="err">{{ error }}</p>
+        {% endif %}
+        <form method="post">
+          <label>Password</label>
+          <input type="password" name="password" required />
+          <button type="submit">Continue</button>
+        </form>
+      </div>
+    {% else %}
+      <header>
+        <h1>Feedback inbox · {{ total }} total</h1>
+        <div>
+          <a href="/">Form</a>
+          &nbsp;·&nbsp;
+          <a href="/admin/logout">Log out</a>
+        </div>
+      </header>
+      <div class="card">
+        <form class="filters" method="get">
+          <input name="q" value="{{ q }}" placeholder="Search name, email, message" />
+          <select name="category">
+            <option value="">All topics</option>
+            {% for c in categories %}
+              <option value="{{ c }}" {% if c == category %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit">Filter</button>
+        </form>
+
+        {% if rows %}
+          <table>
+            <thead>
+              <tr>
+                <th>When</th>
+                <th>Person</th>
+                <th>Rating</th>
+                <th>Topic</th>
+                <th>Message</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in rows %}
+                <tr>
+                  <td>{{ r.created_at }}</td>
+                  <td>
+                    {{ r.name }}<br />
+                    <span class="muted">{{ r.email }}</span>
+                  </td>
+                  <td class="stars">
+                    {% for n in range(r.rating) %}★{% endfor %}
+                    {% for n in range(5 - r.rating) %}☆{% endfor %}
+                  </td>
+                  <td>{{ r.category }}</td>
+                  <td class="msg">{{ r.message }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p class="muted">No feedback yet.</p>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
+</html>
