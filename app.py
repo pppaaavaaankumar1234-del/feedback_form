@@ -23,7 +23,7 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin")
 
 BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "feedback.db"
+DB_PATH = Path(os.environ.get("DATABASE_PATH", BASE_DIR / "feedback.db"))
 
 NAME_RE = re.compile(r"^[A-Za-z][A-Za-z .'-]{1,79}$")
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$")
@@ -32,7 +32,8 @@ MAX_MESSAGE = 2000
 
 
 def db():
-    conn = sqlite3.connect(DB_PATH)
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DB_PATH, timeout=10)
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -55,6 +56,9 @@ def init_db():
     )
     conn.commit()
     conn.close()
+
+
+init_db()
 
 
 def validate(data):
@@ -91,6 +95,7 @@ def validate(data):
 
 
 def save_feedback(cleaned, ip):
+    init_db()
     conn = db()
     cur = conn.execute(
         """
@@ -180,6 +185,7 @@ def admin():
 
     rows, total = [], 0
     try:
+        init_db()
         conn = db()
         rows = [dict(r) for r in conn.execute(sql, args).fetchall()]
         total = conn.execute("SELECT COUNT(*) AS c FROM feedback").fetchone()["c"]
@@ -200,5 +206,4 @@ def admin():
 
 
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True, host="0.0.0.0", port=5000)
